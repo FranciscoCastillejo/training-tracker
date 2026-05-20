@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Historial de entrenamientos</h2>
+
+{% if workouts %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Fecha</th>
+                <th>Ejercicio</th>
+                <th>Series</th>
+                <th>Reps</th>
+                <th>Peso (kg)</th>
+                <th>Duración</th>
+                <th>Notas</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for w in workouts %}
+            <tr>
+                <td>{{ w.date.strftime('%d/%m/%Y') }}</td>
+                <td><strong>{{ w.exercise }}</strong></td>
+                <td>{{ w.sets }}</td>
+                <td>{{ w.reps }}</td>
+                <td>{{ w.weight_kg if w.weight_kg else '—' }}</td>
+                <td>{{ w.duration_min ~ ' min' if w.duration_min else '—' }}</td>
+                <td>{{ w.notes if w.notes else '—' }}</td>
+                <td>
+                    <a href="/delete/{{ w.id }}"
+                       onclick="return confirm('¿Eliminar este registro?')"
+                       class="btn btn-danger btn-sm">🗑</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    Aún no tienes entrenamientos. <a href="/add">¡Añade el primero!</a>
+</div>
+{% endif %}
+{% endblock %}
