@@ -5,7 +5,7 @@ Allows users to log exercises, track progress, and view training statistics.
 
 ## 📸 Preview
 
-<!-- Aquí añadiremos una captura de pantalla después -->
+<![Training Tracker Preview](screenshots/preview.png)
 
 ## ✨ Features
 
